@@ -1,0 +1,31 @@
+import type { Application, Request, Response } from "express";
+import express from "express";
+import { pool } from "./config/db";
+import globalErrorHandler from "./middleware/error.middleware";
+import cors from "cors";
+import { authRoute } from "./modules/auth/auth.route";
+
+const app: Application = express();
+const corsOptions = {
+  origin: "http://localhost:3000",
+  optionsSuccessStatus: 200,
+};
+app.use(cors(corsOptions));
+app.use(express.json());
+
+app.get("/", (req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    message: "This is root route",
+    author: "Ibrahim",
+  });
+});
+
+// Use Route
+app.use("/api/v1/auth", authRoute);
+
+
+// Global error handler
+app.use(globalErrorHandler);
+
+export default app;

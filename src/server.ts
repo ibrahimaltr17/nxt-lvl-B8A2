@@ -1,30 +1,14 @@
-import express, { type Request, type Response } from "express";
-import config from "./config";
+import config from "./config/env";
+import { initDB } from "./config/db";
+import app from "./app";
 
-const app = express();
-const port = config.port;
 
-// Middleware
-app.use(express.json());
+const main = async () => {
+  await initDB();
 
-app.get("/", (req: Request, res: Response) => {
-  res.status(200).json({
-    success: true,
-    message: "This is root route",
-    author: "Ibrahim",
+  app.listen(config.port, () => {
+    console.log(`The EventHive server is running on port ${config.port}`);
   });
-});
+};
 
-app.post("/", async (req: Request, res: Response) => {
-  console.log(req.body);
-
-  res.status(200).json({
-    success: true,
-    message: "Data received successfully",
-    data: req.body,
-  });
-});
-
-app.listen(port, () => {
-  console.log(`The Express server is running on port ${config.port}`);
-});
+main();
