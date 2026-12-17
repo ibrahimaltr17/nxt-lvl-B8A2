@@ -1,5 +1,7 @@
 import dotenv from "dotenv";
+import type { SignOptions } from "jsonwebtoken";
 import path from "path";
+
 
 dotenv.config({
   path: path.join(process.cwd(), ".env"),
@@ -7,7 +9,9 @@ dotenv.config({
 
 const config = {
   port: process.env.PORT,
-  connectionString: process.env.DATABASE_URL as string
+  connection_String: process.env.DATABASE_URL as string,
+  jwt_token: process.env.JWT_SECRET as string,
+  expires_in: (process.env.JWT_EXPIRES_IN || "1h") as SignOptions["expiresIn"]
 };
 
 export default config;
