@@ -20,6 +20,16 @@ const signUpUserIntoDB = async (payLoad: any) => {
   return result;
 };
 
+const isUserExists = async (email: string) => {
+  const result = await pool.query(
+    `SELECT id FROM users WHERE email = $1`,
+    [email]
+  );
+
+  return result.rows.length > 0;
+};
+
 export const authRepository = {
   signUpUserIntoDB,
+  isUserExists
 };

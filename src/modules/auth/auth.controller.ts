@@ -1,7 +1,7 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { authService } from "./auth.service";
 
-const signUpUser = async (req: Request, res: Response) => {
+const signUpUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const result= await authService.signUpUserIntoDB(req.body)
 
@@ -11,11 +11,7 @@ const signUpUser = async (req: Request, res: Response) => {
       data: result.rows[0],
     });
   } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error?.message,
-      error: error,
-    });
+    next(error)
   }
 };
 
