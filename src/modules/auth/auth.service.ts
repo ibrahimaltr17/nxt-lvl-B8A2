@@ -83,7 +83,7 @@ const loginUserIntoDB = async (payLoad: {
   };
 
   return {
-    accessToken,
+    token: accessToken,
     user: userData,
   };
 };

@@ -4,6 +4,7 @@ import { pool } from "./config/db";
 import globalErrorHandler from "./middleware/error.middleware";
 import cors from "cors";
 import { authRoute } from "./modules/auth/auth.route";
+import auth from "./middleware/auth.middleware";
 
 const app: Application = express();
 const corsOptions = {
