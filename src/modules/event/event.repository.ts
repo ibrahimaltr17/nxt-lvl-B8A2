@@ -1,16 +1,13 @@
-import { pool } from "../../config/db";
 
-const createEventIntoDB = async (payLoad: {
-  title: string;
-  description: string;
-  category: string;
-  date: string;
-  location: string;
-  total_seats: number;
-  available_seats: number;
-  price: number;
-  organizer_id: number;
-}) => {
+import { pool } from "../../config/db";
+import type { IEvent, IUpdateEvent } from "./event.interface";
+
+const createEventIntoDB = async (
+  payLoad: IEvent & {
+    available_seats: number;
+    organizer_id: number;
+  },
+) => {
   const {
     title,
     description,
@@ -97,19 +94,81 @@ const getSingleEventFromDB = async (id: number) => {
   return result.rows[0];
 };
 
+const updateEventIntoDB = async (
+  id: number,
+  payLoad: IUpdateEvent,
+) => {
+  const {
+    title,
+    description,
+    category,
+    date,
+    location,
+    total_seats,
+    price,
+  } = payLoad;
 
-const getEventForUpdateFromDB = async (id: number) => {
   const result = await pool.query(
     `
-      SELECT
-        events.*,
-        COALESCE(SUM(bookings.tickets_booked), 0) AS confirmed_tickets
-      FROM events
-      LEFT JOIN bookings
-        ON events.id = bookings.event_id
-        AND bookings.status = 'confirmed'
-      WHERE events.id = $1
-      GROUP BY events.id
+      UPDATE events
+      SET
+        title = COALESCE($1, title),
+        description = COALESCE($2, description),
+        category = COALESCE($3, category),
+        date = COALESCE($4, date),
+        location = COALESCE($5, location),
+        total_seats = COALESCE($6, total_seats),
+        available_seats = CASE
+          WHEN $6::INTEGER IS NOT NULL THEN
+            $6 - (
+              SELECT COALESCE(SUM(tickets_booked), 0)
+              FROM bookings
+              WHERE event_id = $8
+              AND status = 'confirmed'
+            )
+          ELSE available_seats
+        END,
+        price = COALESCE($7, price),
+        updated_at = CURRENT_TIMESTAMP
+      WHERE id = $8
+        AND (
+          $6::INTEGER IS NULL
+          OR $6 >= (
+            SELECT COALESCE(SUM(tickets_booked), 0)
+            FROM bookings
+            WHERE event_id = $8
+            AND status = 'confirmed'
+          )
+        )
+      RETURNING *
+    `,
+    [
+      title ?? null,
+      description ?? null,
+      category ?? null,
+      date ?? null,
+      location ?? null,
+      total_seats ?? null,
+      price ?? null,
+      id,
+    ],
+  );
+
+  return result.rows[0];
+};
+
+const deleteEventFromDB = async (id: number) => {
+  const result = await pool.query(
+    `
+      DELETE FROM events
+      WHERE id = $1
+      AND NOT EXISTS (
+        SELECT 1
+        FROM bookings
+        WHERE event_id = $1
+        AND status = 'confirmed'
+      )
+      RETURNING *
     `,
     [id],
   );
@@ -117,10 +176,10 @@ const getEventForUpdateFromDB = async (id: number) => {
   return result.rows[0];
 };
 
-
 export const eventRepository = {
   createEventIntoDB,
   getAllEventsFromDB,
   getSingleEventFromDB,
-  getEventForUpdateFromDB
+  updateEventIntoDB,
+  deleteEventFromDB
 };

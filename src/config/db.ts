@@ -42,7 +42,23 @@ const initDB = async () => {
 );
       `);
 
-      console.log("Event Database connected successfully");
+    console.log("Event Database connected successfully");
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS bookings (
+    id SERIAL PRIMARY KEY,
+    event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    attendee_id INTEGER NOT NULL REFERENCES users(id),
+    tickets_booked INTEGER NOT NULL CHECK (tickets_booked > 0),
+    total_price NUMERIC(10, 2) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'confirmed'
+        CHECK (status IN ('confirmed', 'cancelled')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+        `);
+
+        console.log("Booking Database connected successfully");
   } catch (error) {
     console.log(error);
   }
