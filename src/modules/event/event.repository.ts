@@ -1,4 +1,3 @@
-
 import { pool } from "../../config/db";
 import type { IEvent, IUpdateEvent } from "./event.interface";
 
@@ -94,19 +93,9 @@ const getSingleEventFromDB = async (id: number) => {
   return result.rows[0];
 };
 
-const updateEventIntoDB = async (
-  id: number,
-  payLoad: IUpdateEvent,
-) => {
-  const {
-    title,
-    description,
-    category,
-    date,
-    location,
-    total_seats,
-    price,
-  } = payLoad;
+const updateEventIntoDB = async (id: number, payLoad: IUpdateEvent) => {
+  const { title, description, category, date, location, total_seats, price } =
+    payLoad;
 
   const result = await pool.query(
     `
@@ -181,5 +170,5 @@ export const eventRepository = {
   getAllEventsFromDB,
   getSingleEventFromDB,
   updateEventIntoDB,
-  deleteEventFromDB
+  deleteEventFromDB,
 };

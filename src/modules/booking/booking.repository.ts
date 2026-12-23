@@ -64,13 +64,17 @@ const getMyBookingsFromDB = async (attendeeId: number) => {
   const result = await pool.query(
     `
       SELECT
-        bookings.*,
+        bookings.id,
         json_build_object(
           'id', events.id,
           'title', events.title,
           'date', events.date,
           'location', events.location
-        ) AS event
+        ) AS event,
+        bookings.tickets_booked,
+        bookings.total_price,
+        bookings.status,
+        bookings.created_at
       FROM bookings
       JOIN events ON bookings.event_id = events.id
       WHERE bookings.attendee_id = $1
@@ -102,29 +106,25 @@ const cancelBookingIntoDB = async (id: number, attendeeId: number) => {
   const result = await pool.query(
     `
       UPDATE bookings
-      SET
-        status = 'cancelled',
-        updated_at = CURRENT_TIMESTAMP
+      SET status = 'cancelled',
+          updated_at = CURRENT_TIMESTAMP
       WHERE id = $1
-      AND attendee_id = $2
-      AND status = 'confirmed'
-      RETURNING event_id, tickets_booked
+        AND attendee_id = $2
+        AND status = 'confirmed'
+      RETURNING *
     `,
     [id, attendeeId],
   );
 
-  if (result.rows.length === 0) {
-    return null;
-  }
+  if (result.rows.length === 0) return null;
 
   const booking = result.rows[0];
 
   await pool.query(
     `
       UPDATE events
-      SET
-        available_seats = available_seats + $1,
-        updated_at = CURRENT_TIMESTAMP
+      SET available_seats = available_seats + $1,
+          updated_at = CURRENT_TIMESTAMP
       WHERE id = $2
     `,
     [booking.tickets_booked, booking.event_id],

@@ -14,14 +14,11 @@ const createBooking = async (
       throw new AppError(401, "Unauthorized access");
     }
 
-    const result = await bookingService.createBooking(
-      req.body,
-      attendeeId,
-    );
+    const result = await bookingService.createBooking(req.body, attendeeId);
 
     res.status(201).json({
       success: true,
-      message: "Booking created successfully",
+      message: "Tickets booked successfully",
       data: result,
     });
   } catch (error) {
@@ -71,12 +68,12 @@ const cancelBooking = async (
       throw new AppError(401, "Unauthorized access");
     }
 
-    await bookingService.cancelBooking(id, attendeeId);
+    const result = await bookingService.cancelBooking(id, attendeeId);
 
     res.status(200).json({
       success: true,
       message: "Booking cancelled successfully",
-      data: null,
+      data: result,
     });
   } catch (error) {
     next(error);

@@ -49,32 +49,26 @@ const loginUserIntoDB = async (payLoad: {
     throw new AppError(400, "Email and password are required");
   }
 
-  // Find user
   const user = await authRepository.loginUserIntoDB(email);
 
   if (!user) {
     throw new AppError(401, "Invalid email or password");
   }
 
-  // Compare password
   const matchPassword = await bcrypt.compare(password, user.password);
 
   if (!matchPassword) {
     throw new AppError(401, "Invalid email or password");
   }
 
-  // JWT payload
   const jwtPayload = {
     id: user.id,
     role: user.role,
   };
 
-  // Generate tokens
   const accessToken = jwt.sign(jwtPayload, config.jwt_token, {
     expiresIn: "7d"});
 
-
-  // Exclude password
   const userData = {
     id: user.id,
     name: user.name,
