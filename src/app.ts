@@ -15,6 +15,10 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 app.use(express.json());
+app.use((req, _res, next) => {
+  req.body = req.body ?? {};
+  next();
+});
 
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({

@@ -11,7 +11,6 @@ const config = {
   port: process.env.PORT,
   connection_String: process.env.DATABASE_URL as string,
   jwt_token: process.env.JWT_SECRET as string,
-  expires_in: (process.env.JWT_EXPIRES_IN || "1h") as SignOptions["expiresIn"]
-};
-
+  expires_in: process.env.JWT_EXPIRES_IN || "7d"
+}
 export default config;

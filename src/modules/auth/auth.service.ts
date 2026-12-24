@@ -2,16 +2,19 @@ import bcrypt from "bcryptjs";
 import { authRepository } from "./auth.repository";
 import AppError from "../../utils/error";
 import { pool } from "../../config/db";
-import jwt from "jsonwebtoken";
+import jwt, { type SignOptions } from "jsonwebtoken";
 import config from "../../config/env";
 import type { IUser } from "./auth.interface";
-
 
 const signUpUserIntoDB = async (payLoad: any) => {
   const { name, email, password, role } = payLoad;
 
   if (!name || !email || !password) {
     throw new AppError(400, "Name, email and password are required");
+  }
+
+  if (typeof email !== "string" || typeof password !== "string") {
+    throw new AppError(400, "Email and password must be strings");
   }
 
   if (role !== undefined && !["attendee", "organizer"].includes(role)) {
@@ -38,14 +41,18 @@ const signUpUserIntoDB = async (payLoad: any) => {
   return result;
 };
 
-
 const loginUserIntoDB = async (payLoad: {
   email: string;
   password: string;
 }) => {
   const { email, password } = payLoad;
 
-  if (!email || !password) {
+  if (
+    !email ||
+    !password ||
+    typeof email !== "string" ||
+    typeof password !== "string"
+  ) {
     throw new AppError(400, "Email and password are required");
   }
 
@@ -67,7 +74,8 @@ const loginUserIntoDB = async (payLoad: {
   };
 
   const accessToken = jwt.sign(jwtPayload, config.jwt_token, {
-    expiresIn: "7d"});
+    expiresIn: config.expires_in,
+  } as SignOptions);
 
   const userData = {
     id: user.id,
@@ -81,7 +89,6 @@ const loginUserIntoDB = async (payLoad: {
     user: userData,
   };
 };
-
 
 export const authService = {
   signUpUserIntoDB,

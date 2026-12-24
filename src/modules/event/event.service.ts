@@ -29,12 +29,29 @@ const createEvent = async (
     throw new AppError(400, "All event fields are required");
   }
 
-  if (total_seats <= 0) {
-    throw new AppError(400, "Total seats must be greater than 0");
+  if (
+    typeof title !== "string" ||
+    typeof description !== "string" ||
+    typeof category !== "string" ||
+    typeof location !== "string"
+  ) {
+    throw new AppError(400, "Invalid event information");
   }
 
-  if (price < 0) {
-    throw new AppError(400, "Price cannot be negative");
+  if (typeof date !== "string" || isNaN(new Date(date).getTime())) {
+    throw new AppError(400, "Invalid event date");
+  }
+
+  if (
+    typeof total_seats !== "number" ||
+    !Number.isInteger(total_seats) ||
+    total_seats <= 0
+  ) {
+    throw new AppError(400, "Total seats must be a positive integer");
+  }
+
+  if (typeof price !== "number" || price < 0) {
+    throw new AppError(400, "Price must be a non-negative number");
   }
 
   const eventData = {
@@ -131,9 +148,11 @@ const updateEvent = async (
 
     if (
       value !== undefined &&
-      (typeof value !== "string" || !value.trim())
+      (typeof value !== "string" ||
+        !value.trim() ||
+        (field === "date" && isNaN(new Date(value).getTime())))
     ) {
-      throw new AppError(400, `${field} must be a non-empty string`);
+      throw new AppError(400, `${field} must be a valid non-empty string`);
     }
   }
 
