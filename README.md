@@ -10,15 +10,14 @@ booking cancellation.
   -----------------------------------------------------------------------------------------------
   Item                                Link
   ----------------------------------- -----------------------------------------------------------
-  Live API                            `https://YOUR-VERCEL-DEPLOYMENT-URL.vercel.app`
+  Live API                            `[https://YOUR-VERCEL-DEPLOYMENT-URL.vercel.app](https://event-hive-gamma-eight.vercel.app/)`
 
-  GitHub Repository                   `https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY`
+  GitHub Repository                   `[https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY](https://github.com/ibrahimaltr17/nxt-lvl-B8A2)`
 
-  Interview Video                     `ADD-YOUR-GOOGLE-DRIVE-OR-UNLISTED-YOUTUBE-LINK`
+  Interview Video                     `[ADD-YOUR-GOOGLE-DRIVE-OR-UNLISTED-YOUTUBE-LINK](https://drive.google.com/file/d/1-KTUMeLEkjtdqXKblxIDuiuOibdBEuzq/view?usp=drive_link)`
   -----------------------------------------------------------------------------------------------
 
-> Replace the placeholder links above with your actual public links
-> before submission.
+
 
 ## Features
 
@@ -108,7 +107,7 @@ The backend is deployed on Vercel.
 **Base URL:**
 
 ``` text
-https://YOUR-VERCEL-DEPLOYMENT-URL.vercel.app
+[https://YOUR-VERCEL-DEPLOYMENT-URL.vercel.app](https://event-hive-gamma-eight.vercel.app/)
 ```
 
 **Health check / root endpoint:**
