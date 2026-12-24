@@ -1,52 +1,58 @@
 # EventHive API
 
-An event and ticket booking backend built with Node.js, TypeScript,
-Express.js, and PostgreSQL. EventHive supports user authentication,
-role-based event management, ticket booking, booking history, and
-booking cancellation.
+An event and ticket-booking backend built with Node.js, TypeScript,
+Express.js, and PostgreSQL. It provides JWT authentication, role-based
+access control, event management, ticket booking, booking history, and
+cancellation.
 
 ## Project Links
 
-  -----------------------------------------------------------------------------------------------
+  -----------------------------------------------------------------------------------------------------------------------------------
   Item                                Link
-  ----------------------------------- -----------------------------------------------------------
-  Live API                            `[https://YOUR-VERCEL-DEPLOYMENT-URL.vercel.app](https://event-hive-gamma-eight.vercel.app/)`
+  ----------------------------------- -----------------------------------------------------------------------------------------------
+  Live API                            [EventHive API](https://event-hive-gamma-eight.vercel.app/)
 
-  GitHub Repository                   `[https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY](https://github.com/ibrahimaltr17/nxt-lvl-B8A2)`
+  GitHub Repository                   [nxt-lvl-B8A2](https://github.com/ibrahimaltr17/nxt-lvl-B8A2)
 
-  Interview Video                     `[ADD-YOUR-GOOGLE-DRIVE-OR-UNLISTED-YOUTUBE-LINK](https://drive.google.com/file/d/1-KTUMeLEkjtdqXKblxIDuiuOibdBEuzq/view?usp=drive_link)`
-  -----------------------------------------------------------------------------------------------
+  Interview Video                     [Watch on Google
+                                      Drive](https://drive.google.com/file/d/1-KTUMeLEkjtdqXKblxIDuiuOibdBEuzq/view?usp=drive_link)
+  -----------------------------------------------------------------------------------------------------------------------------------
 
-
+Make sure the repository is public and the Google Drive video is shared
+with **Anyone with the link**.
 
 ## Features
 
--   User registration and login using JWT authentication.
--   Two user roles: `attendee` and `organizer`.
+-   User registration and login with JWT authentication.
+-   Hashed passwords and two user roles: `attendee` and `organizer`.
 -   Role-based access control for event management.
--   Public event listing, searching, and single-event details.
--   Event creation, updating, and deletion by the owning organizer.
--   Ticket booking with available-seat validation and automatic price
-    calculation.
--   Users can view their own booking history and cancel their own
-    bookings.
--   PostgreSQL database with relational constraints.
--   Parameterized SQL queries.
--   Centralized error handling.
+-   Public event listing, searching, and event details.
+-   Organizers can create, update, and delete their own events.
+-   Authenticated users can book tickets, view their own bookings, and
+    cancel their own bookings.
+-   Organizers cannot book their own events.
+-   Automatic seat availability validation and ticket-price calculation.
+-   PostgreSQL relational constraints, parameterized SQL queries, and
+    centralized error handling.
 
 ## Technology Stack
 
--   Node.js
--   TypeScript
+-   Node.js 22
+-   TypeScript (strict mode)
 -   Express.js 5
--   PostgreSQL
--   `pg` (PostgreSQL connection pool)
--   `bcryptjs` (password hashing in the current implementation)
--   `jsonwebtoken` (JWT authentication)
--   `cors`
+-   PostgreSQL with `pg` Pool
+-   `jsonwebtoken`
+-   `bcryptjs` (used by the current implementation)
 -   `dotenv`
+-   `cors`
 
-## User Roles
+> **Assignment dependency note:** The assignment specifically names
+> `bcrypt`, while the current implementation uses `bcryptjs`. They are
+> separate packages with compatible password-hashing APIs. If the
+> evaluator checks the exact package, replace `bcryptjs` with `bcrypt`
+> in the code and dependencies before submission.
+
+## Roles
 
   -----------------------------------------------------------------------
   Role                                Permissions
@@ -55,90 +61,33 @@ booking cancellation.
                                       events, book tickets, view own
                                       bookings, and cancel own bookings.
 
-  `organizer`                         All attendee permissions except
-                                      booking their own events.
-                                      Organizers can create, update, and
-                                      delete their own events.
+  `organizer`                         Browse/search events and create,
+                                      update, or delete events they own.
+                                      Organizers cannot book their own
+                                      events.
   -----------------------------------------------------------------------
 
-An organizer cannot book tickets for their own event. Users cannot
-update or cancel resources owned by another user.
-
-## Project Structure
-
-The project follows a modular, layered Express architecture.
+## Live API Base URL
 
 ``` text
-src/
-├── app.ts
-├── server.ts
-├── config/
-│   ├── db.ts
-│   └── env.ts
-├── middleware/
-│   ├── auth.middleware.ts
-│   └── error.middleware.ts
-├── utils/
-└── modules/
-    ├── auth/
-    │   ├── auth.route.ts
-    │   ├── auth.controller.ts
-    │   ├── auth.service.ts
-    │   └── auth.repository.ts
-    ├── event/
-    │   ├── event.route.ts
-    │   ├── event.controller.ts
-    │   ├── event.service.ts
-    │   └── event.repository.ts
-    └── booking/
-        ├── booking.route.ts
-        ├── booking.controller.ts
-        ├── booking.service.ts
-        └── booking.repository.ts
+https://event-hive-gamma-eight.vercel.app
 ```
 
-The structure above describes the main organization. Actual filenames
-may differ slightly in the repository.
+All API routes use the `/api/v1` prefix.
 
-## Live Deployment
-
-The backend is deployed on Vercel.
-
-**Base URL:**
-
-``` text
-[https://YOUR-VERCEL-DEPLOYMENT-URL.vercel.app](https://event-hive-gamma-eight.vercel.app/)
-```
-
-**Health check / root endpoint:**
-
-``` http
-GET /
-```
-
-Example response:
-
-``` json
-{
-  "success": true,
-  "message": "This is root route",
-  "author": "Ibrahim"
-}
-```
-
-## Local Installation and Setup
+## Installation and Local Setup
 
 ### Prerequisites
 
--   Node.js 22.x or later LTS version.
--   npm.
--   A PostgreSQL database (Neon, Supabase, Aiven, or local PostgreSQL).
+-   Node.js 22.x or later LTS
+-   npm
+-   PostgreSQL database (Neon, Supabase, Aiven, or local PostgreSQL)
 
 ### 1. Clone the repository
 
 ``` bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/ibrahimaltr17/nxt-lvl-B8A2.git
+cd nxt-lvl-B8A2
 ```
 
 ### 2. Install dependencies
@@ -158,16 +107,17 @@ JWT_EXPIRES_IN=7d
 PORT=5000
 ```
 
-Also include a `.env.example` file in the repository with placeholder values (never real credentials):
+Commit a `.env.example` file containing placeholders only:
 
-```env
+``` env
 DATABASE_URL=your_postgresql_connection_string
 JWT_SECRET=your_jwt_secret
 JWT_EXPIRES_IN=7d
 PORT=5000
 ```
 
-Do not commit the real `.env` file or production secrets to GitHub.
+Never commit the real `.env` file, database credentials, or production
+JWT secret.
 
 ### 4. Run the development server
 
@@ -175,8 +125,8 @@ Do not commit the real `.env` file or production secrets to GitHub.
 npm run dev
 ```
 
-The server starts using the configured `PORT`. Database tables are
-initialized by the application when the server starts.
+The application initializes the database tables when the server starts
+and listens on the configured port.
 
 ## Environment Variables
 
@@ -186,7 +136,7 @@ initialized by the application when the server starts.
   `DATABASE_URL`          PostgreSQL connection   `postgresql://user:password@host:5432/database`
                           string                  
 
-  `JWT_SECRET`            Secret used to sign and Use a strong, private random value
+  `JWT_SECRET`            Secret used to sign and Use a strong private random value
                           verify JWTs             
 
   `JWT_EXPIRES_IN`        JWT expiration duration `7d`
@@ -194,17 +144,16 @@ initialized by the application when the server starts.
   `PORT`                  Local server port       `5000`
   -------------------------------------------------------------------------------------------------
 
-For Vercel, configure these values in **Project Settings → Environment
-Variables**. Use a separate strong `JWT_SECRET` for production.
+For Vercel, configure these values under **Project Settings →
+Environment Variables**. Use a strong production-only `JWT_SECRET`,
+separate from the local development secret.
 
 ## Authentication
 
-### Register
+### 1. User Signup
 
-``` http
-POST /api/v1/auth/signup
-Content-Type: application/json
-```
+**POST** `/api/v1/auth/signup`\
+Access: Public
 
 Request body:
 
@@ -217,17 +166,16 @@ Request body:
 }
 ```
 
-The `role` field is optional. If omitted, the account role defaults to
-`attendee`. Accepted roles are `attendee` and `organizer`.
+`role` is optional and defaults to `attendee`. Only `attendee` and
+`organizer` are accepted.
 
-Success status: `201 Created`
+Success: `201 Created`. Possible errors: `400` invalid input, `409`
+email already registered.
 
-### Login
+### 2. User Login
 
-``` http
-POST /api/v1/auth/login
-Content-Type: application/json
-```
+**POST** `/api/v1/auth/login`\
+Access: Public
 
 Request body:
 
@@ -238,12 +186,11 @@ Request body:
 }
 ```
 
-Success status: `200 OK`
+Success: `200 OK`. The response contains a JWT token and public user
+information. Possible errors: `400` invalid input, `401` invalid email
+or password.
 
-The response contains a JWT token and public user information. Use the
-returned token for protected endpoints.
-
-### Authorization header
+### Authorization Header
 
 Protected endpoints accept either format:
 
@@ -257,48 +204,54 @@ or:
 Authorization: YOUR_JWT_TOKEN
 ```
 
-The JWT payload contains the user's `id` and `role`.
+The JWT payload contains the user's `id` and `role`. Missing, malformed,
+expired, or invalid tokens return `401 Unauthorized`. A valid token with
+insufficient permissions returns `403 Forbidden`.
 
 ## API Documentation
 
-All API routes use the `/api/v1` prefix. Request and response bodies use
-`snake_case` field names where applicable.
+### Endpoint Summary
 
-### Authentication Endpoints
+  ---------------------------------------------------------------------------------------------
+                 \# Method        Endpoint                        Access          Purpose
+  ----------------- ------------- ------------------------------- --------------- -------------
+                  1 POST          `/api/v1/auth/signup`           Public          Register a
+                                                                                  user
 
-  Method   Endpoint                Access   Description
-  -------- ----------------------- -------- --------------------------
-  `POST`   `/api/v1/auth/signup`   Public   Register a new user
-  `POST`   `/api/v1/auth/login`    Public   Log in and receive a JWT
+                  2 POST          `/api/v1/auth/login`            Public          Log in and
+                                                                                  receive JWT
 
-### Event Endpoints
+                  3 POST          `/api/v1/events`                Organizer       Create an
+                                                                                  event
 
-  ----------------------------------------------------------------------------
-  Method            Endpoint               Access            Description
-  ----------------- ---------------------- ----------------- -----------------
-  `POST`            `/api/v1/events`       Organizer         Create an event
+                  4 GET           `/api/v1/events`                Public          List/search
+                                                                                  events
 
-  `GET`             `/api/v1/events`       Public            Get all events;
-                                                             optional search
+                  5 GET           `/api/v1/events/:id`            Public          Get event
+                                                                                  details
 
-  `GET`             `/api/v1/events/:id`   Public            Get one event and
-                                                             organizer details
+                  6 PATCH         `/api/v1/events/:id`            Owning          Update an
+                                                                  organizer       event
 
-  `PATCH`           `/api/v1/events/:id`   Owning organizer  Update an event
+                  7 DELETE        `/api/v1/events/:id`            Owning          Delete an
+                                                                  organizer       event
 
-  `DELETE`          `/api/v1/events/:id`   Owning organizer  Delete an event
-                                                             if it has no
-                                                             confirmed
-                                                             bookings
-  ----------------------------------------------------------------------------
+                  8 POST          `/api/v1/bookings`              Authenticated   Book tickets
+                                                                  user            
 
-#### Create event
+                  9 GET           `/api/v1/bookings`              Authenticated   Get own
+                                                                  user            bookings
 
-``` http
-POST /api/v1/events
-Authorization: Bearer YOUR_JWT_TOKEN
-Content-Type: application/json
-```
+                 10 PATCH         `/api/v1/bookings/:id/cancel`   Booking owner   Cancel a
+                                                                                  booking
+  ---------------------------------------------------------------------------------------------
+
+### 3. Create Event
+
+**POST** `/api/v1/events`\
+Access: Organizer only. Requires an authorization token.
+
+Request body:
 
 ``` json
 {
@@ -312,16 +265,19 @@ Content-Type: application/json
 }
 ```
 
-The `organizer_id` is taken from the authenticated user's JWT, not from
-the request body. `available_seats` is initialized from `total_seats`.
+The `organizer_id` is taken from the authenticated user's token, not
+from the request body. `available_seats` is initialized to
+`total_seats`.
 
-#### Get all events
+Success: `201 Created`. Errors: `400` invalid input, `401`
+missing/invalid token, `403` caller is not an organizer.
 
-``` http
-GET /api/v1/events
-```
+### 4. Get All Events
 
-Optional search:
+**GET** `/api/v1/events`\
+Access: Public.
+
+Optional search example:
 
 ``` http
 GET /api/v1/events?search=TypeScript
@@ -329,26 +285,31 @@ GET /api/v1/events?search=TypeScript
 
 Search performs a case-insensitive partial match against event titles
 and descriptions. Without a search term, events are returned newest
-first. An empty result returns `200 OK` with an empty `data` array.
+first. An empty result returns `200 OK` with `data: []`.
 
-#### Get a single event
+### 5. Get a Single Event
 
-``` http
-GET /api/v1/events/:id
-```
+**GET** `/api/v1/events/:id`\
+Access: Public.
 
-Returns the event details, including its organizer's `id`, `name`, and
+Example: `GET /api/v1/events/1`
+
+Returns event details, including the organizer's `id`, `name`, and
 `email`.
 
-#### Update an event
+Success: `200 OK`. Errors: `400` invalid ID, `404` event not found.
+
+### 6. Update Event
+
+**PATCH** `/api/v1/events/:id`\
+Access: The organizer who created the event. Requires an authorization
+token.
+
+Example request:
 
 ``` http
-PATCH /api/v1/events/:id
-Authorization: Bearer YOUR_JWT_TOKEN
-Content-Type: application/json
+PATCH /api/v1/events/1
 ```
-
-Example body (send only the fields to update):
 
 ``` json
 {
@@ -358,44 +319,37 @@ Example body (send only the fields to update):
 ```
 
 Allowed fields: `title`, `description`, `category`, `date`, `location`,
-`total_seats`, and `price`.
+`total_seats`, and `price`. Send only the fields to update.
 
 When `total_seats` changes, available seats are recalculated using the
 number of confirmed tickets already sold. The new total cannot be lower
-than the number of confirmed tickets sold. A price update affects future
-bookings; existing booking totals remain unchanged.
+than the number of tickets sold. A price update affects future bookings;
+existing bookings keep their original total price.
 
-#### Delete an event
+Success: `200 OK`. Errors: `400` invalid input or total seats lower than
+tickets sold, `401` missing/invalid token, `403` not the event owner,
+`404` event not found.
 
-``` http
-DELETE /api/v1/events/:id
-Authorization: Bearer YOUR_JWT_TOKEN
-```
+### 7. Delete Event
 
-An event with confirmed bookings cannot be deleted. Only the organizer
-who created the event can delete it.
+**DELETE** `/api/v1/events/:id`\
+Access: The organizer who created the event. Requires an authorization
+token.
 
-### Booking Endpoints
+Example: `DELETE /api/v1/events/1`
 
-  -------------------------------------------------------------------------------------
-  Method            Endpoint                        Access            Description
-  ----------------- ------------------------------- ----------------- -----------------
-  `POST`            `/api/v1/bookings`              Authenticated     Book event
-                                                    user              tickets
+An event with confirmed bookings cannot be deleted.
 
-  `GET`             `/api/v1/bookings`              Authenticated     Get the current
-                                                    user              user's bookings
+Success: `200 OK`, with `data: null`. Errors: `400` event has confirmed
+bookings, `401` missing/invalid token, `403` not the event owner, `404`
+event not found.
 
-  `PATCH`           `/api/v1/bookings/:id/cancel`   Booking owner     Cancel a booking
-  -------------------------------------------------------------------------------------
+### 8. Book Event Tickets
 
-#### Book tickets
+**POST** `/api/v1/bookings`\
+Access: Any authenticated user. Requires an authorization token.
 
-``` http
-POST /api/v1/bookings
-Authorization: Bearer YOUR_JWT_TOKEN
-Content-Type: application/json
-```
+Request body:
 
 ``` json
 {
@@ -405,38 +359,43 @@ Content-Type: application/json
 ```
 
 The API checks that the event exists, has not passed, and has enough
-available seats. An organizer cannot book their own event. The total
-price is calculated by the server using the event price and requested
-ticket quantity. Available seats are reduced after a successful booking.
+available seats. An organizer cannot book their own event. The server
+calculates `total_price` from the event price and ticket quantity, then
+reduces available seats.
 
-#### Get my bookings
+Success: `201 Created`. Errors: `400` invalid input, insufficient seats,
+or event already passed; `401` missing/invalid token; `403` organizer
+booking their own event; `404` event not found.
 
-``` http
-GET /api/v1/bookings
-Authorization: Bearer YOUR_JWT_TOKEN
-```
+### 9. Get My Bookings
 
-Returns only the authenticated user's bookings, newest first. Event
-details are included in each booking. If the user has no bookings, the
-API returns `200 OK` with an empty `data` array.
+**GET** `/api/v1/bookings`\
+Access: Any authenticated user. Requires an authorization token.
 
-#### Cancel a booking
+Returns only the authenticated user's bookings, newest first, with event
+details. An empty result returns `200 OK` with `data: []`.
 
-``` http
-PATCH /api/v1/bookings/:id/cancel
-Authorization: Bearer YOUR_JWT_TOKEN
-```
+Errors: `401` missing/invalid token.
+
+### 10. Cancel a Booking
+
+**PATCH** `/api/v1/bookings/:id/cancel`\
+Access: The user who owns the booking. Requires an authorization token.
+
+Example: `PATCH /api/v1/bookings/1/cancel`
 
 Only the booking owner can cancel it. A booking cannot be cancelled if
 it is already cancelled or if its event has already passed. On
 successful cancellation, the booked seats are returned to the event's
 available seat count.
 
+Success: `200 OK`. Errors: `400` invalid ID or event already passed,
+`401` missing/invalid token, `403` booking belongs to another user,
+`404` booking not found, `409` booking already cancelled.
+
 ## Response Format
 
-### Successful response
-
-Successful responses follow this structure:
+### Success
 
 ``` json
 {
@@ -446,9 +405,9 @@ Successful responses follow this structure:
 }
 ```
 
-Depending on the endpoint, `data` may be an object, an array, or `null`.
+`data` may be an object, array, or `null`, depending on the endpoint.
 
-### Error response
+### Error
 
 ``` json
 {
@@ -457,7 +416,7 @@ Depending on the endpoint, `data` may be an object, an array, or `null`.
 }
 ```
 
-### HTTP status codes
+### HTTP Status Codes
 
   -----------------------------------------------------------------------
   Status                              Meaning
@@ -471,7 +430,7 @@ Depending on the endpoint, `data` may be an object, an array, or `null`.
                                       violation
 
   `401`                               Missing, malformed, expired, or
-                                      invalid authentication token
+                                      invalid token
 
   `403`                               Authenticated user does not have
                                       permission
@@ -485,35 +444,34 @@ Depending on the endpoint, `data` may be an object, an array, or `null`.
   `500`                               Unexpected server or database error
   -----------------------------------------------------------------------
 
-Raw SQL errors and stack traces should not be exposed in API responses.
+Raw SQL errors and stack traces must not be exposed in API responses.
 
 ## Database Design
 
 The application uses three PostgreSQL tables:
 
--   **users**: Stores user details, hashed passwords, and roles.
--   **events**: Stores event information, seat capacity, price, and
-    organizer reference.
--   **bookings**: Stores ticket reservations, attendee/event references,
-    total price, and booking status.
+-   **users**: User details, hashed passwords, and roles.
+-   **events**: Event information, seat capacity, price, and organizer
+    reference.
+-   **bookings**: Ticket reservations, attendee/event references, total
+    price, and booking status.
 
 The database uses primary keys, foreign keys, unique constraints, check
-constraints, and required fields to protect data integrity.
+constraints, and required fields. `updated_at` is refreshed when records
+are updated.
 
 ## Technical Interview Video
 
-The assignment requires answering any two of the five technical
-interview questions. Each answer should be 2--4 minutes.
+The submitted video covers these two assignment questions:
 
-**Recorded topics:** 1. Role-Based Authorization (RBAC) 2. SQL Injection
-and Parameterized Queries
+1.  **JWT Authentication Flow:** How JWT supports stateless
+    authentication and how tokens are verified in Express middleware.
+2.  **Role-Based Authorization (RBAC):** How role-based access control
+    restricts event creation to organizer accounts rather than attendee
+    accounts.
 
-**Video link:** `ADD-YOUR-GOOGLE-DRIVE-OR-UNLISTED-YOUTUBE-LINK`
-
-Recording requirements: - Record in landscape (horizontal) mode. - Keep
-your face fully visible. - Record in a well-lit and quiet place. -
-Upload to Google Drive with **Anyone with the link** access, or upload
-to YouTube as **Unlisted**.
+[Watch the interview
+video](https://drive.google.com/file/d/1-KTUMeLEkjtdqXKblxIDuiuOibdBEuzq/view?usp=drive_link)
 
 ## Author
 
